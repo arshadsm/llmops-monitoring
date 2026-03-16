@@ -67,7 +67,7 @@ LLM Services (Inference + RAG)
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/arshadshaikk/llmops-monitoring
+git clone https://github.com/arshadsm/llmops-monitoring
 cd llmops-monitoring
 
 docker-compose up --build
@@ -207,4 +207,4 @@ llmops-monitoring/
 ## 👤 Author
 
 **Arshad Shaik** — Senior Python / GenAI Developer  
-📧 arshadshaikk01@gmail.com | 🔗 [LinkedIn](https://linkedin.com/in/arshadshaikk)
+📧 arshadshaikk01@gmail.com | 🔗 [LinkedIn](https://linkedin.com/in/arshads01)
