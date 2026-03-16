@@ -1,0 +1,57 @@
+groups:
+  - name: llmops_alerts
+    rules:
+
+      - alert: HighLLMLatency
+        expr: histogram_quantile(0.95, rate(llm_request_latency_seconds_bucket[5m])) > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High LLM latency detected"
+          description: "P95 latency for {{ $labels.model }} is {{ $value }}s (threshold: 5s)"
+
+      - alert: CriticalLLMLatency
+        expr: histogram_quantile(0.95, rate(llm_request_latency_seconds_bucket[5m])) > 15
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical LLM latency — SLO breach"
+          description: "P95 latency for {{ $labels.model }} is {{ $value }}s — SLO breached"
+
+      - alert: HighHallucinationRate
+        expr: rate(llm_hallucination_flags_total[10m]) / rate(llm_requests_total[10m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated hallucination rate"
+          description: "{{ $labels.model }} hallucination flag rate is {{ $value | humanizePercentage }}"
+
+      - alert: LLMErrorRateHigh
+        expr: rate(llm_requests_total{status="error"}[5m]) / rate(llm_requests_total[5m]) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "LLM error rate above 5%"
+          description: "{{ $labels.model }} error rate: {{ $value | humanizePercentage }}"
+
+      - alert: CostSpikeDetected
+        expr: rate(llm_cost_usd_total[1h]) * 3600 > 50
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM cost spike detected"
+          description: "Projected hourly cost for {{ $labels.model }}: ${{ $value | humanize }}"
+
+      - alert: RAGRetrievalQualityDegraded
+        expr: histogram_quantile(0.50, rate(rag_retrieval_score_bucket[10m])) < 0.70
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "RAG retrieval quality degraded"
+          description: "Median retrieval score dropped to {{ $value }} (threshold: 0.70)"
